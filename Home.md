@@ -1,5 +1,9 @@
 Welcome to the llama-swap wiki!
 
-Just playing around with GH wiki right now.
+> [!NOTE]
+> This is a work in progress. Trying out different structure and conventions for
+> the wiki pages.
 
-[Configuration Examples](Examples)
+- [Configuration](Configuration)
+- [Community Contributed Examples](Examples)
+- [Installation](Installation)

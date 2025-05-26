@@ -1,4 +1,4 @@
-## Community Contributed Guides and Examples
+## Guides and Configuration
 
 | Contributor                          | Link                                              | OS    | Server    | Model        | VRAM        | Description                                                              |
 | ------------------------------------ | ------------------------------------------------- | ----- | --------- | ------------ | ----------- | ------------------------------------------------------------------------ |
