@@ -3,6 +3,8 @@ This configuration serves llama 3.3 70B with DRY sampling. It makes use of 3 GPU
 - llama 3.3 70B over dual 3090s
 - llama 3.2 3B on the P40 as the draft model
 
+llama-server: 
+
 ```
 $ /mnt/nvme/llama-server/llama-server-latest --version
 ggml_cuda_init: GGML_CUDA_FORCE_MMQ:    no
