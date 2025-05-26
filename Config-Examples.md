@@ -1,6 +1,6 @@
 Configuration Examples for how to accomplish certain things 
 
-## Examples
+## Guides
 
 | Contributor | Server | Model | VRAM | Description | Link | 
 | --- | --- | --- | --- | --- | --- |
