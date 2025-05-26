@@ -1,1 +1,0 @@
-This is a configuration for an 8GB VRAM running qwen 7B
