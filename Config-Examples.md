@@ -1,11 +1,7 @@
-this is the config index page.
+Configuration Examples for how to accomplish certain things 
 
-# By VRAM Size
+## Model Configurations
 
-## 8GB VRAM
+- [[Qwen3 30B on a 24GB card|qwen3-30B-24GBVram]]: some description of this configuration and running 
 
-* [qwen-8b](some-config)
-
-## 16GB VRAM 
-
-## 24GB VRAM
+## Misc
