@@ -15,6 +15,9 @@ ggml_cuda_init: found 4 CUDA devices:
 version: 5438 (fb1cab20)
 ```
 
+llama-swap configuration: 
+
+
 ```yaml
 models:
   "llama-70B-dry-draft":
