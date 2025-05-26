@@ -1,4 +1,4 @@
-# Full Configuration Example
+# Full Example
 
 ```yaml
 # Seconds to wait for llama.cpp to be available to serve requests
