@@ -15,6 +15,17 @@ ggml_cuda_init: found 4 CUDA devices:
 version: 5438 (fb1cab20)
 ```
 
+VRAM usage when fully loaded
+```
+$ nvidia-smi --query-gpu=index,name,memory.used --format=csv | column -t -s,
+index   name                      memory.used [MiB]
+0       Tesla P40                 5841 MiB
+1       Tesla P40                 149 MiB
+2       NVIDIA GeForce RTX 3090   23559 MiB
+3       NVIDIA GeForce RTX 3090   23293 MiB
+```
+
+
 llama-swap configuration: 
 
 
