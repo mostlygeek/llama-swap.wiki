@@ -1,3 +1,5 @@
 Welcome to the llama-swap wiki!
 
-(testing page) just playing around with GH wiki right now.
+Just playing around with GH wiki right now.
+
+[[examples/configs|Configuration Examples]]
