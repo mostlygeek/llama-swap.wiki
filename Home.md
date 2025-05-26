@@ -1,6 +1,6 @@
 Welcome to the llama-swap wiki!
 
-> [!NOTE]
+> [!WARNING]
 > This is a work in progress. Trying out different structure and conventions for
 > the wiki pages.
 
