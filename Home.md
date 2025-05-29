@@ -4,14 +4,6 @@ Welcome to the llama-swap wiki!
 > This is a work in progress. Trying out different structure and conventions for
 > the wiki pages.
 
-## Configuring llama-swap 
-
-See the [Configuration](Configuration) page.
-
-## Installation
-
-See: [Installation](Installation)
-
 ## Running Models
 
 This section are community contributed guides on running specific models 
