@@ -6,7 +6,7 @@ Welcome to the llama-swap wiki!
 
 ## Model Guides
 
-This section are community contributed guides on running specific models 
+These are community contributed guides.
 
 ### Meta / Llama 3.3 70B Instruct
 
