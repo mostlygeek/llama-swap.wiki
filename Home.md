@@ -8,7 +8,7 @@ These are community contributed guides for using llama-swap with models, backend
 
 | Company | Model | VRAM | Server | Notes | Link | 
 | --- | --- | --- | --- | --- | --- | 
-| BGE | reranker v2 m3 | 343MB | llama.cpp | local OpenAI `v1/reranker` API llama-server | [link](llama-cpp-reranker) |
+| BGE | reranker v2 m3 | 343MB | llama.cpp | local OpenAI `v1/rerank` API llama-server | [link](llama-cpp-reranker) |
 | Meta | llama-3.3-70B | 55GB | llama.cpp | 13 to 20 tok/sec with 2x3090 and P40 for speculative decoding | [link](llama-3.3-70B-Q4_K_M-with-Spec-decoding) |
 | Nomic-AI | nomic-embed-text v1.5 | 280MB | llama.cpp | local OpenAI `v1/embeddings` API with llama-server | [link](llama-server-embedding) |
 | OpenAI | whisper-large-v3-turbo | 1.4GB | whisper.cpp | speech to text with whisper.cpp | [link](whisper-cpp-large-v3-turbo) |
