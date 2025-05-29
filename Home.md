@@ -8,18 +8,9 @@ Welcome to the llama-swap wiki!
 
 These are community contributed guides.
 
-### Meta / Llama 3.3 70B Instruct
-
-- [Q4_K_M and speculative decoding](llama-3.3-70B-Q4_K_M-with-Spec-decoding) - 13tok/sec to 20tok/sec over 2x3090 and a P40 for speculative decoding.
-
-### Qwen QwQ
-
-- [QwQ, Aider and Qwen2.5 Coder 32B ](aider,-QwQ,-Qwen‐Coder-2.5) - How to use aider and llama-swap to get a 100% local coding co-pilot setup.
-
-### Qwen 3
-
-- [Qwen3-30B-A3B on 24GB of VRAM](qwen3-30B-24GB-VRAM)
-
-
-
+| Company | Model | VRAM | Server | Notes | Link | 
+| --- | --- | --- | --- | --- | --- | 
+| Meta | llama-3.3-70B | 55GB | llama.cpp | 13 to 20 tok/sec with 2x3090 and P40 (speculative decoding | [link](llama-3.3-70B-Q4_K_M-with-Spec-decoding) |
+| Qwen | qwen3-30b-a3b | 24 GB | llama.cpp | 113tok/s on a 3090 | [link](qwen3-30B-24GB-VRAM) |
+| Qwen | QwQ, Coder 32B | 24 GB to 48GB | llama.cpp | Local copilot with Aider, QwQ and Qwen2.5 Coder 32B | [link](aider,-QwQ,-Qwen‐Coder-2.5) |
 
