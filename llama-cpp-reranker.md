@@ -1,3 +1,4 @@
+Configuration for supporting the `v1/rerank` endpoint with llama-server and BGE reranker V2
 
 * Download model at [gpustack/bge-reranker-v2-m3-GGUF](https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF)
 
@@ -32,4 +33,36 @@ $ curl -s http://10.0.1.50:8080/v1/rerank \
     "Python is also used for artificial intelligence and machine learning applications.",
     "To learn Python, start with the basics and build small projects to gain experience."
 ], "max_reranked": 2}' | jq .
+```
+
+Output
+
+```json
+
+{
+  "model": "reranker",
+  "object": "list",
+  "usage": {
+    "prompt_tokens": 110,
+    "total_tokens": 110
+  },
+  "results": [
+    {
+      "index": 0,
+      "relevance_score": -2.9403347969055176
+    },
+    {
+      "index": 1,
+      "relevance_score": 7.181779861450195
+    },
+    {
+      "index": 2,
+      "relevance_score": -4.595512866973877
+    },
+    {
+      "index": 3,
+      "relevance_score": 3.0560922622680664
+    }
+  ]
+}
 ```
