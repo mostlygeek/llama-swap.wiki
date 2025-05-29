@@ -14,7 +14,7 @@ This section are community contributed guides on running specific models
 
 ### Qwen QwQ
 
-- [QwQ, Aider and Qwen2.5 Coder 32B ](aider-qwq-coder) - How to use aider and llama-swap to get a 100% local coding co-pilot setup.
+- [QwQ, Aider and Qwen2.5 Coder 32B ](aider,-QwQ,-Qwen‐Coder-2.5) - How to use aider and llama-swap to get a 100% local coding co-pilot setup.
 
 ### Qwen 3
 
