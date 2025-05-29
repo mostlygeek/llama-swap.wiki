@@ -6,7 +6,7 @@ Welcome to the llama-swap wiki!
 
 ## Model Guides
 
-These are community contributed guides.
+These are community contributed guides for using llama-swap with models, backends and configurations. 
 
 | Company | Model | VRAM | Server | Notes | Link | 
 | --- | --- | --- | --- | --- | --- | 
