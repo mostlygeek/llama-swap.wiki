@@ -1,8 +1,9 @@
 ## Config 
+
 ```yaml
 models: 
   "whisper":
-    checkEndpoint: /v1/audio/transcriptions/                                                                                                                                      
+    checkEndpoint: /v1/audio/transcriptions/
     cmd: |
       /path/to/llama-server/whisper-server-30cf30c
         --host 127.0.0.1 --port ${PORT}
