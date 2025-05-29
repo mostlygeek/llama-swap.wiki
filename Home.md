@@ -17,6 +17,7 @@ These are guides how on using llama-swap to run the most recent models and use c
 | --- | --- | --- | --- | --- | --- | 
 | BGE | reranker v2 m3 | 343MB | llama.cpp | `v1/rerank` API llama-server | [link](llama-cpp-reranker) |
 | Meta | llama-3.3-70B | 55GB | llama.cpp | 13 to 20 tok/sec with 2x3090 and P40 for speculative decoding | [link](llama-3.3-70B-Q4_K_M-with-Spec-decoding) |
+| Meta | llama4-scout | 68.62 GB | llama.cpp | Fully loading scout with 62K context onto 3x24GB GPUs | [link](llama4-scout-triple24gb-gpu) |
 | Nomic-AI | nomic-embed-text v1.5 | 280MB | llama.cpp | `v1/embeddings` with llama-server | [link](llama-server-embedding) |
 | OpenAI | whisper-large-v3-turbo | 1.4GB | whisper.cpp | `v1/audio/speech` text to speech with whisper.cpp | [link](whisper-cpp-large-v3-turbo) |
 | Qwen | qwen3-30b-a3b | 24 GB | llama.cpp | 113tok/s on a 3090 | [link](qwen3-30B-24GB-VRAM) |
