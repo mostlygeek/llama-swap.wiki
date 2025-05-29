@@ -1,6 +1,5 @@
 > [!WARNING]
-> This is a work in progress. Trying out different structure and conventions for
-> the wiki pages.
+> This is a work in progress. I’m. still trying out different structure and conventions for the wiki pages.
 
 ## About 
 
