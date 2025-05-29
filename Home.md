@@ -8,7 +8,7 @@ There are several questions that are frequently asked by the local AI community:
 
 * What's the best model to run on my hardware? 
 * How do I run that model? 
-* What do I do speech to text, embeddings, images to text, etc?
+* How do I do speech to text, embeddings, images to text, etc?
 
 These are guides how on using llama-swap to run the most recent models and use cases. 
 
