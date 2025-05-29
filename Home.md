@@ -12,7 +12,9 @@ See the [Configuration](Configuration) page.
 
 See: [Installation](Installation)
 
-## Running MOdels
+## Running Models
+
+This section are community contributed guides on running specific models 
 
 ### Meta / Llama 3.3 70B Instruct
 
@@ -20,7 +22,7 @@ See: [Installation](Installation)
 
 ### Qwen 3
 
-- [Qwen3 30B at 100+ tokens/sec on a single 3090](qwen3-30B-3090-100toks)
+- [Qwen3 30B on 24GB of VRAM](qwen3-30B-24GB)
 
 
 
