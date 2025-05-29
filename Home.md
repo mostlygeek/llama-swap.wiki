@@ -22,7 +22,7 @@ This section are community contributed guides on running specific models
 
 ### Qwen 3
 
-- [Qwen3 30B on 24GB of VRAM](qwen3-30B-24GB)
+- [Qwen3-30B-A3B on 24GB of VRAM](qwen3-30B-24GB)
 
 
 
