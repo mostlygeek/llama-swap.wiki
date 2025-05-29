@@ -10,10 +10,10 @@ models:
     env:
       - "CUDA_VISIBLE_DEVICES=GPU-eb1"
     cmd: |
-      /mnt/nvme/llama-server/llama-server-latest
+      /path/tollama-server/llama-server-latest
       --port ${PORT}
       -ngl 99
-      -m /mnt/nvme/models/bge-reranker-v2-m3-Q4_K_M.gguf
+      -m /path/to/bge-reranker-v2-m3-Q4_K_M.gguf
       --ctx-size 8192
       --reranking
       --no-mmap
