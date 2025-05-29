@@ -4,9 +4,6 @@ Configuration for supporting the `v1/rerank` endpoint with llama-server and BGE 
 
 ## Config 
 
-> [!TIP]
-> [path.to.sh](https://github.com/mostlygeek/path.to.sh) used for `/path/to/models/...` paths in example.
-
 ```yaml
 models:
   "reranker":
@@ -21,6 +18,9 @@ models:
       --reranking
       --no-mmap
 ```
+> [!TIP]
+> [path.to.sh](https://github.com/mostlygeek/path.to.sh) used for `/path/to/models/...` paths in example.
+
 
 ## Testing 
 
