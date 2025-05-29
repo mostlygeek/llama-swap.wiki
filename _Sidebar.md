@@ -1,1 +1,2 @@
-hi.
+* [Installation](Installation)
+* [Configuration](Configuration)
