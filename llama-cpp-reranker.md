@@ -4,16 +4,19 @@ Configuration for supporting the `v1/rerank` endpoint with llama-server and BGE 
 
 ## Config 
 
+> [!TIP]
+> [path.to.sh](https://github.com/mostlygeek/path.to.sh) used for `/path/to/models/...` paths in example.
+
 ```yaml
 models:
   "reranker":
     env:
       - "CUDA_VISIBLE_DEVICES=GPU-eb1"
     cmd: |
-      /path/tollama-server/llama-server-latest
+      /path/to/llama-server/llama-server-latest
       --port ${PORT}
       -ngl 99
-      -m /path/to/bge-reranker-v2-m3-Q4_K_M.gguf
+      -m /path/to/models/bge-reranker-v2-m3-Q4_K_M.gguf
       --ctx-size 8192
       --reranking
       --no-mmap
