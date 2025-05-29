@@ -10,7 +10,7 @@ This section are community contributed guides on running specific models
 
 ### Meta / Llama 3.3 70B Instruct
 
-- [Q4_K_M and speculative decoding](llama-3.3-70B-Q4-K-M-spec-decoding) - 13tok/sec to 20tok/sec over 2x3090 and a P40 for speculative decoding.
+- [Q4_K_M and speculative decoding](llama-3.3-70B-Q4_K_M-with-Spec-decoding) - 13tok/sec to 20tok/sec over 2x3090 and a P40 for speculative decoding.
 
 ### Qwen QwQ
 
