@@ -1,4 +1,4 @@
-This guide is an explanation of the setup I (ramblingcoder) deployed that...
+This guide is an explanation of a setup deployed that...
 * Allows llama-swap to spin up and down LLM inference containers
 * Uses a shared network config for models and config.
 * Restarts all llama-swap instances watching the config file.
@@ -18,7 +18,7 @@ More information regarding DIND can be found here: [DIND](https://www.docker.com
 I want to be able to manage multiple servers with the following capabilities...
 * Restart llama-swap when config is changed
 * Have a singular copy of models
-* Automatically grab latest version of docker images when running
+* Automatically grab latest version of docker images when starting a model to reduce manual effort on maintenance
 
 ## Architecture
 
