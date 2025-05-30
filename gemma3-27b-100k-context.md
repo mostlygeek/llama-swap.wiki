@@ -38,7 +38,6 @@ models:
       ${server-latest}
       ${q8-kv}
       --ctx-size 102400
-      -ngl 99
       --model /path/to/models/google_gemma-3-27b-it-Q4_K_L.gguf
       --mmproj /path/to/models/gemma-mmproj-model-f16-27B.gguf
       --temp 1.0
@@ -60,7 +59,6 @@ models:
     cmd: |
       ${server-latest}
       --ctx-size 102400
-      -ngl 99
       --model /path/to/models/google_gemma-3-27b-it-Q4_K_L.gguf
       --mmproj /path/to/models/gemma-mmproj-model-f16-27B.gguf
       --temp 1.0
