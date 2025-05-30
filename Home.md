@@ -26,3 +26,4 @@ These are guides how on using llama-swap to run the most recent models and use c
 ## Use case Guides
 
 * [Local Coding Co-pilot with Aider, QwQ and Qwen-Coder 32B](aider,-QwQ,-Qwen‐Coder-2.5)
+* [Docker in docker setup with llama-swap](Docker-in-Docker-with-llama‐swap-guide) - contributed by [@ramblingcoder](https://github.com/ramblingcoder)
