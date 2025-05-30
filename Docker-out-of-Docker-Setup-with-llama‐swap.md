@@ -1,4 +1,8 @@
+> [!IMPORTANT]
+> 🎉 Contributed by [@ramblingcoder](https://github.com/ramblingcoder)
+
 This guide is an explanation of a setup deployed that...
+
 * Allows llama-swap to spin up and down LLM inference containers
 * Uses a shared network config for models and config.
 * Restarts all llama-swap instances watching the config file.
