@@ -215,8 +215,13 @@ volumes:
    - `models`: A local volume with CIFS (Common Internet File System) options configured to mount a shared folder from `//server_hostname/models`.
    - `config`: Another local volume with CIFS options configured to mount a shared folder from `//service_hostname/config`.
 
-### Usage
-When the llamaswap container is launched above, it creates an endpoint at http://{server}:65000 where {server} is the docker server's IP or hostname.
+### Launching
+
+Once the docker-compose.yml file is ready, simply running `docker compose up -d`
+
+This will launch the "watch-config" container and "llamaswap" container.
+
+When the llamaswap container is launched it creates an endpoint at http://{server}:65000 where {server} is the docker server's IP or hostname.
 
 The configured models would list the two Qwen models and the nomic embed model. 
 
