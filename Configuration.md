@@ -17,12 +17,20 @@ logLevel: info
 # override the default port (5800) for automatic port values
 startPort: 10001
 
+# macros create reusable snippets that can be used in 
+# model.cmd, model.cmdStop, model.proxy and model.checkEndpoint
+macros: 
+  "latest-llama": >
+    /path/to/llama-server/llama-server-ec9e0301
+    --port ${PORT}
+
 # define valid model values and the upstream server start
 models:
   "llama":
     # multiline for readability
     cmd: |
-      llama-server --port 8999
+      # from macros above
+      ${latest-llama}
       --model path/to/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
 
     # environment variables to pass to the command
