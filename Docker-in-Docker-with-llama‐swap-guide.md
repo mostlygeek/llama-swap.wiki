@@ -252,8 +252,8 @@ If you were to click on "qwen-coder-32b-v2.5", llama-swap will start the process
 The following will happen during the setup of the docker process.
 1. Docker will download the ghcr.io/ggerganov/llama.cpp:server-cuda image
 2. Docker will launch the container on some port >65000
-  * The created container is created on the host and __not__ within the llamaswap container
-  * The container is created on the host by making use of the docker socket
+    - The created llamacpp server container is created on the host and not within the llamaswap container
+    - The container is created on the host by making use of the docker socket
 3. The model will be read from the /models path which is pointing to a network share
 4. Once healthy, llama-swap will route traffic from 65000 to the container's port on the host machine
 
