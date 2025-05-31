@@ -24,7 +24,8 @@ These are guides how on using llama-swap to run the most recent models and use c
 | Qwen | qwen3-30b-a3b | 24 GB | llama.cpp | 113tok/s on a 3090 | [link](qwen3-30B-24GB-VRAM) |
 | Qwen | QwQ, Coder 32B | 24 GB to 48GB | llama.cpp | Local copilot with Aider, QwQ and Qwen2.5 Coder 32B | [link](aider,-QwQ,-Qwen‐Coder-2.5) |
 
-## Use case Guides
+## Use Case Guides
 
 * [Local Coding Co-pilot with Aider, QwQ and Qwen-Coder 32B](aider,-QwQ,-Qwen‐Coder-2.5)
 * [Docker in docker setup with llama-swap](Docker-in-Docker-with-llama‐swap-guide) - contributed by [@ramblingcoder](https://github.com/ramblingcoder)
+* [Testing llama-server speculative decoding](llama-server-spec-decoding-script)
