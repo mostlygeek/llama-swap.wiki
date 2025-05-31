@@ -32,26 +32,33 @@ This is the overall architecture this page will recreate.
 
 # NAS
 ## Network Shares
-There are two network shares that need to be setup. One for the models, and one for the config folder that'll contain the config file.
+There are two network shares that need to be setup. 
+
+1. models - A collection of GGUF files
+2. config - Contains the llama-swap config file and the watch-config.sh script.
+
 These will be configured as network share volumes in docker compose.
 
 ### Models
-In the models folder, there is a collection of loose GGUF files.
+In the models folder, there is a collection of loose GGUF files. This is an example of how my model's folder content would look like.
 
 ```bash
-#Example from my models directory
-unsloth_Qwen2.5-Coder-32B-Instruct-Q4_K_M_20250517.gguf
-unsloth_Qwen2.5-Coder-7B-Instruct-Q4_K_M_20250517.gguf
-nomic-ai_nomic-embed-text-v1.5.Q8_0_20250517.gguf
+models/
+├── unsloth_Qwen2.5-Coder-32B-Instruct-Q4_K_M_20250517.gguf
+├── unsloth_Qwen2.5-Coder-7B-Instruct-Q4_K_M_20250517.gguf
+└── nomic-ai_nomic-embed-text-v1.5.Q8_0_20250517.gguf
 ```
 
 ### Config
-In the config share, there are two files. One is called config.yaml and the other is watch-config.sh.
+The config directory should contain two files:
 
-_config.yaml_
+1. **config.yaml** - Llama-Swap configuration
+2. **watch-config.sh** - Script to monitor config changes
+
+_config.yaml example_
 ```yaml
-healthCheckTimeout: 1500
-startPort: 65001
+healthCheckTimeout: 1500 # wait 25 minutes before unhealthy
+startPort: 65001 # Ports for containers start at 65001
 
 groups:
   "coding":
@@ -111,6 +118,8 @@ models:
 
 ```
 
+The volume **llamaswap_models** is created when the docker compose services are created. The docker compose file exists within a folder called "llamaswap". Similarly, there is a volume created called **llamaswap_config** but it isn't directly referenced by the above docker commands.
+
 _watch-config.sh_
 ```bash
 #!/bin/sh
@@ -142,10 +151,19 @@ while true; do
 done
 ```
 
+This script is able to restart the **llamaswap** container by using the host machine's docker socket. Accessing the docker socket of the host machine allows the script to affect any running container on the host. This is a potential security concern but one I've accepted for my use case.
+
 # Docker Server
-With docker, and optionally nvidia-smi, installed we can continue with the docker server setup.
+With docker, and optionally nvidia-smi for CUDA support, installed we can continue with the docker server setup.
 
 ## Docker Compose
+The docker compose file would be stored in a folder called **llamaswap**
+
+```bash
+llamaswap/
+└── docker-compose.yml
+```
+
 The docker compose file would look like this.
 
 _docker-compose.yml_
@@ -221,7 +239,7 @@ volumes:
 
 ### Launching
 
-Once the docker-compose.yml file is ready, simply running `docker compose up -d`
+Launch a terminal from the llamaswap folder and execute `docker compose up -d` once the docker-compose.yml file is ready.
 
 This will launch the "watch-config" container and "llamaswap" container.
 
@@ -234,7 +252,9 @@ If you were to click on "qwen-coder-32b-v2.5", llama-swap will start the process
 The following will happen during the setup of the docker process.
 1. Docker will download the ghcr.io/ggerganov/llama.cpp:server-cuda image
 2. Docker will launch the container on some port >65000
+  * The created container is created on the host and __not__ within the llamaswap container
+  * The container is created on the host by making use of the docker socket
 3. The model will be read from the /models path which is pointing to a network share
-3. Llama-swap will route traffic from 65000 to the container's port on the host machine
+4. Once healthy, llama-swap will route traffic from 65000 to the container's port on the host machine
 
-If the llama-swap process is restarted due to a config change, all containers launched by llamaswap are cleaned up.
+If the llamaswap container is restarted due to a config change, or by simply restarting the container, then all containers launched by the llamaswap container are cleaned up.
