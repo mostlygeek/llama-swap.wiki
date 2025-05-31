@@ -55,6 +55,14 @@ The config directory should contain two files:
 1. **config.yaml** - Llama-Swap configuration
 2. **watch-config.sh** - Script to monitor config changes
 
+
+```bash
+config/
+├── config.yaml
+└── watch-config.sh
+```
+
+
 _config.yaml example_
 ```yaml
 healthCheckTimeout: 1500 # wait 25 minutes before unhealthy
