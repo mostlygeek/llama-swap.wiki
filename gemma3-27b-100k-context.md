@@ -49,6 +49,19 @@ models:
       --ctx-size 102400
       --mmproj /path/to/models/gemma-mmproj-model-f16-27B.gguf
 
+  # single GPU w/ draft model (lower context)
+  "gemma-fit":
+    env:
+      - "CUDA_VISIBLE_DEVICES=GPU-6f0"
+    cmd: |
+      ${server-latest}
+      ${q8-kv}
+      ${gemma3-args}
+      --ctx-size 32000
+      --ctx-size-draft 32000
+      --model-draft /path/to/models/gemma-3-4b-it-q4_0.gguf
+      --draft-max 8 --draft-min 4
+
   # Requires 30GB VRAM for 100K context and non-quantized cache
   #  - Dual 3090s, 38.6 tok/sec
   #  - Dual P40s, 15.8 tok/sec
