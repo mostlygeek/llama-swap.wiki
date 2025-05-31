@@ -85,7 +85,7 @@ models:
 
 ## Speculative Decoding Stats
 
-Using [the testing script](llama-server-spec-decoding-script)
+Uses [this testing script](llama-server-spec-decoding-script).
 
 ### no draft model
 | prompt | n | tok/sec | draft_n | draft_accepted | ratio |
