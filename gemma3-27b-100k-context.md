@@ -12,7 +12,7 @@ These configurations for gemma3 27b fit 100K context on:
 ## Setup
 
 * Download both the model and the mmproj files from Google's huggingface repo: [google/gemma-3-27bit-qat-q4_0](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-gguf/tree/main)
-* Use latest llama-server.  Version ([b5555](https://github.com/ggml-org/llama.cpp/releases/tag/b5555)) used for these configs.
+* Use latest llama-server.  Version ([b5568](https://github.com/ggml-org/llama.cpp/releases/tag/b5568)) used for these configs.
 
 ## Config
 
@@ -52,7 +52,7 @@ models:
       --mmproj /path/to/models/gemma-mmproj-model-f16-27B.gguf
 
   # requires ~30GB VRAM
-  "gemma-dual":
+  "gemma":
     cmd: |
       ${server-latest}
       ${gemma3-args}
@@ -63,6 +63,7 @@ models:
 
   # draft model settings
   # --mmproj not compatible with draft models
+  # 32,496 MiB VRAM @ 82K context 
   "gemma-draft":
     env:
       # 3090 - 38 tok/sec
