@@ -10,7 +10,7 @@ These model guides are intended to help you get started quickly with llama-swap 
 | Company | Model | VRAM Requirement | Server | Notes | Link | 
 | --- | --- | --- | --- | --- | --- | 
 | BGE | reranker v2 m3 | 343MB | llama.cpp | `v1/rerank` API llama-server | [link](llama-cpp-reranker) |
-| Google | Gemma 3 27B | 24GB to 30GB | llama.cpp | 100K context on single and dual 24GB GPUs | [link](gemma3-27b-100k-context) |
+| Google | Gemma 3 27B | 24GB to 27GB | llama.cpp | 100K context on single and dual 24GB GPUs | [link](gemma3-27b-100k-context) |
 | Meta | llama-3.3-70B | 55GB | llama.cpp | 13 to 20 tok/sec with 2x3090 and P40 for speculative decoding | [link](llama-3.3-70B-Q4_K_M-with-Spec-decoding) |
 | Meta | llama4-scout | 68.62 GB | llama.cpp | Fully loading scout with 62K context onto 3x24GB GPUs | [link](llama4-scout-triple24gb-gpu) |
 | Mistral | Small 3.1 | 24GB | llama.cpp | text and vision support, 32K context | [link](mistral-small-vision-24gb) |
