@@ -1,4 +1,4 @@
-Mistral 3.1 small with vision is supported by llama-server. 
+Mistral Small 3.1 (2503) with vision is supported by llama-server. 
 
 * Download GGUFs: [bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF](https://huggingface.co/bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF). 
 * A 24GB GPU can fit: 
@@ -23,7 +23,7 @@ macros:
 
 models:
   # 13.6 tok/sec - P40
-  # 39 tok/sec 3090
+  # 38.5 tok/sec - 3090
   "mistral-small":
     env:
       - "CUDA_VISIBLE_DEVICES=GPU-6f0"
