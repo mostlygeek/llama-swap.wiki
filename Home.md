@@ -1,15 +1,9 @@
 > [!WARNING]
-> This is a work in progress. I’m. still trying out different structure and conventions for the wiki pages.
+> This is a work in progress.
 
 ## About 
 
-There are several questions that are frequently asked by the local AI community: 
-
-* What's the best model to run on my hardware? 
-* How do I run that model? 
-* How do I do speech to text, embeddings, images to text, etc?
-
-These are guides how on using llama-swap to run the most recent models and use cases. 
+These are guides how on run specific models and specific use cases. The model guides help you get started quickly with llama-swap configuration snippets. 
 
 ## Model Guides
 
