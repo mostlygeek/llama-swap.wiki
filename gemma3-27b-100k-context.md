@@ -24,13 +24,6 @@ macros:
     --flash-attn -ngl 999 -ngld 999
     --no-mmap
 
-  # quantize KV cache to Q8, increases context but
-  # has a small effect on perplexity
-  # https://github.com/ggml-org/llama.cpp/pull/7412#issuecomment-2120427347
-  "q8-kv": >
-    --cache-type-k q8_0 
-    --cache-type-v q8_0
-
   "gemma3-args": |
       --model /path/to/models/gemma-3-27b-it-q4_0.gguf
       --temp 1.0
