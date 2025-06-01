@@ -6,7 +6,7 @@
 These configurations for gemma3 27b fit 100K context on: 
 
 - a single 24GB GPU with q4_0 KV quantization
-- dual 24GB GPUs with no KV quantization 
+- dual 24GB GPUs with q8_0 KV quantization (there seems [to be a bug with no quantization atm](https://github.com/ggml-org/llama.cpp/issues/12433#issuecomment-2927445730))
 - examples tested on single 3090, single P40, dual 3090 and dual P40s. 
 
 ## Setup
@@ -27,7 +27,9 @@ macros:
   # quantize KV cache to Q8, increases context but
   # has a small effect on perplexity
   # https://github.com/ggml-org/llama.cpp/pull/7412#issuecomment-2120427347
-  "q8-kv": "--cache-type-k q8_0 --cache-type-v q8_0"
+  "q8-kv": >
+    --cache-type-k q8_0 
+    --cache-type-v q8_0
 
   "gemma3-args": |
       --model /path/to/models/gemma-3-27b-it-q4_0.gguf
@@ -39,55 +41,28 @@ macros:
 
 models:
   # fits on a single 24GB GPU w/ 100K context
-  # requires Q8 KV quantization
-  "gemma":
-    env:
-      # 3090 - 35 tok/sec
-      - "CUDA_VISIBLE_DEVICES=GPU-6f0"
-
-      # P40 - 11.8 tok/sec
-      #- "CUDA_VISIBLE_DEVICES=GPU-eb1"
+  # requires Q4 KV quantization, ~22GB VRAM
+  "gemma-single":
     cmd: |
       ${server-latest}
-      ${q8-kv}
       ${gemma3-args}
+      --cache-type-k q4_0 
+      --cache-type-v q4_0
       --ctx-size 102400
       --mmproj /path/to/models/gemma-mmproj-model-f16-27B.gguf
 
-  # single GPU w/ draft model (lower context)
-  "gemma-fit":
-    env:
-      - "CUDA_VISIBLE_DEVICES=GPU-6f0"
-    cmd: |
-      ${server-latest}
-      ${q8-kv}
-      ${gemma3-args}
-      --ctx-size 32000
-      --ctx-size-draft 32000
-      --model-draft /path/to/models/gemma-3-4b-it-q4_0.gguf
-      --draft-max 8 --draft-min 4
-
-  # Requires 30GB VRAM for 100K context and non-quantized cache
-  #  - Dual 3090s, 38.6 tok/sec
-  #  - Dual P40s, 15.8 tok/sec
-  "gemma-full":
-    env:
-      # 3090 - 38 tok/sec
-      - "CUDA_VISIBLE_DEVICES=GPU-6f0,GPU-f10"
-
-      # P40 - 15.8 tok/sec
-      #- "CUDA_VISIBLE_DEVICES=GPU-eb1,GPU-ea4"
+  # requires ~30GB VRAM
+  "gemma-dual":
     cmd: |
       ${server-latest}
       ${gemma3-args}
+      --cache-type-k q8_0 
+      --cache-type-v q8_0
       --ctx-size 102400
       --mmproj /path/to/models/gemma-mmproj-model-f16-27B.gguf
-      #-sm row
 
-  # Requires: 35GB VRAM for 100K context w/ 4b model
-  # with 4b as a draft model
-  # note: --mmproj not compatible with draft models
-
+  # draft model settings
+  # --mmproj not compatible with draft models
   "gemma-draft":
     env:
       # 3090 - 38 tok/sec
@@ -95,6 +70,8 @@ models:
     cmd: |
       ${server-latest}
       ${gemma3-args}
+      --cache-type-k q8_0 
+      --cache-type-v q8_0
       --ctx-size 102400
       --model-draft /path/to/models/gemma-3-4b-it-q4_0.gguf
       --ctx-size-draft 102400
