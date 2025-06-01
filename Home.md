@@ -3,7 +3,7 @@
 
 ## About 
 
-These are guides how on run specific models and specific use cases. The model guides help you get started quickly with llama-swap configuration snippets. 
+These model guides are intended to help you get started quickly with llama-swap configuration snippets. 
 
 ## Model Guides
 
