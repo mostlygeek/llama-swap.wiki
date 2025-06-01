@@ -1,6 +1,11 @@
+
+> [!IMPORTANT]
+> There is a currently a bug with gemma3 at high context 
+> see this [issue](https://github.com/ggml-org/llama.cpp/issues/12433#issuecomment-2927445730) 
+
 These configurations for gemma3 27b fit 100K context on: 
 
-- a single 24GB GPU with Q8 KV quantization
+- a single 24GB GPU with q4_0 KV quantization
 - dual 24GB GPUs with no KV quantization 
 - examples tested on single 3090, single P40, dual 3090 and dual P40s. 
 
