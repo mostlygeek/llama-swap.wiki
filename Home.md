@@ -7,7 +7,7 @@ These model guides are intended to help you get started quickly with llama-swap 
 
 ## Model Guides
 
-| Company | Model | VRAM | Server | Notes | Link | 
+| Company | Model | VRAM Requirement | Server | Notes | Link | 
 | --- | --- | --- | --- | --- | --- | 
 | BGE | reranker v2 m3 | 343MB | llama.cpp | `v1/rerank` API llama-server | [link](llama-cpp-reranker) |
 | Google | Gemma 3 27B | 24GB to 30GB | llama.cpp | 100K context on single and dual 24GB GPUs | [link](gemma3-27b-100k-context) |
