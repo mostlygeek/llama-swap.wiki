@@ -1,7 +1,7 @@
 
-> [!IMPORTANT]
-> There is a currently a bug with gemma3 at high context 
-> see this [issue](https://github.com/ggml-org/llama.cpp/issues/12433#issuecomment-2927445730) 
+> [!WARNING]
+> There is a currently a bug with gemma3 at high context that produces `<unused32>` errors.
+> see this [issue](https://github.com/ggml-org/llama.cpp/issues/12433#issuecomment-2927445730)
 
 These configurations for gemma3 27b fit 100K context on: 
 
