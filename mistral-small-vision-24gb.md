@@ -26,6 +26,7 @@ models:
   # 38.5 tok/sec - 3090
   "mistral-small":
     env:
+      # limit it to 3090
       - "CUDA_VISIBLE_DEVICES=GPU-6f0"
     cmd: |
       ${server-latest}
