@@ -1,4 +1,6 @@
-This is a simple golang program to send a very large request to an OpenAI compatible server. This was used to test [issue 12433](https://github.com/ggml-org/llama.cpp/issues/12433#issuecomment-2936485709) in llama.cpp. Sharing here as it could be useful testing other servers. 
+This is a simple golang program to send a very large request to an OpenAI compatible server. It is useful for testing prompt processing speed, memory usage, etc. 
+
+This was used to test [issue 12433](https://github.com/ggml-org/llama.cpp/issues/12433#issuecomment-2936485709) in llama.cpp. Sharing here as it could be useful testing other servers. 
 
 ## Usage 
 
