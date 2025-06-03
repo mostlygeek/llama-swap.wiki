@@ -24,3 +24,4 @@ These model guides are intended to help you get started quickly with llama-swap 
 * [Local Coding Co-pilot with Aider, QwQ and Qwen-Coder 32B](aider,-QwQ,-Qwen‐Coder-2.5)
 * [Docker in docker setup with llama-swap](Docker-in-Docker-with-llama‐swap-guide) - contributed by [@ramblingcoder](https://github.com/ramblingcoder)
 * [Testing llama-server speculative decoding](llama-server-spec-decoding-script)
+* [Golang script to test large context](golang-test-large-context)
