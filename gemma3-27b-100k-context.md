@@ -57,6 +57,8 @@ models:
   # draft model settings
   # --mmproj not compatible with draft models
   # ~32.5 GB VRAM @ 82K context 
+  # Note: may not work ... speculative decoding disabled for SWA models: 
+  # see: https://github.com/ggml-org/llama.cpp/pull/13970
   "gemma-draft":
     env:
       # 3090 - 38 tok/sec
