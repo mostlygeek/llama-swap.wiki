@@ -6,6 +6,13 @@
 # Full Example
 
 ```yaml
+# llama-swap YAML configuration example
+# -------------------------------------
+#
+# - Below are all the available configuration options for llama-swap. 
+# - Options with a noted default value can be omitted. 
+#
+
 # Seconds to wait for upstream to load and be ready to serve requests
 # the minimum is 15 seconds and the default is 120 seconds
 healthCheckTimeout: 500
