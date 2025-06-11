@@ -10,8 +10,8 @@
 # -------------------------------------
 #
 # - Below are all the available configuration options for llama-swap. 
-# - Options with a noted default value can be omitted. 
-#
+# - Settings with a default value, or noted as optional can be omitted. 
+# - Settings that are marked required must be in your configuration file
 
 # Seconds to wait for upstream to load and be ready to serve requests
 # the minimum is 15 seconds and the default is 120 seconds
@@ -32,28 +32,30 @@ startPort: 10001
 
 # macros create reusable snippets that can be used in 
 # model.cmd, model.cmdStop, model.proxy and model.checkEndpoint
+# macros are optional.
 macros: 
   "latest-llama": >
     /path/to/llama-server/llama-server-ec9e0301
     --port ${PORT}
 
-# `models` is the top level key for settings for every model
+# `models` is required and defines all the settings for starting and 
+# stopping the server for a model.
 models:
   "llama":
-    # multiline for readability
+    # cmd is required.
     cmd: |
       # from macros above
       ${latest-llama}
       --model path/to/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
 
-    # environment variables can be defined and are made a part of
+    # environment variables are optional. Any variables define are made a part of
     # of the cmd's environment.
     env:
       - "CUDA_VISIBLE_DEVICES=0,1,2"
 
     # `proxy` defines a URL where to reach the server started by cmd. 
     # it defaults to `http://localhost:${PORT}` so if you use ${PORT} in 
-    # `cmd` you can skip setting this manually. 
+    # `cmd` you can skip setting this. 
     proxy: http://127.0.0.1:8999
 
     # aliases names to use this model for
