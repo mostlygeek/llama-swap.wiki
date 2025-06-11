@@ -142,16 +142,34 @@ groups:
       - "forever-modelA"
       - "forever-modelB"
       - "forever-modelc"
+
+#
+# llama-server key flag reference
+# ===============================
+#
+# For full flags and documentation see: 
+# see: https://raw.githubusercontent.com/ggml-org/llama.cpp/refs/heads/master/tools/server/README.md
+#
+# > At the very least, you need to define the model:
+# -m, --model FNAME | model path
+#
+# > controls listening address for llama-server
+# --host HOST | ip address to listen, defaults to 127.0.0.1
+# --port PORT | port to listen on, defaults to 8080, recommend using ${PORT} macro
+#
+# > key inference flags:
+#
+# -fa, --flash-attn | enable Flash Attention (default: disabled)
+# -ngl, --gpu-layers, --n-gpu-layers N | number of layers to store in VRAM
+# -c, --ctx-size N | size of the prompt context (default: 4096, 0 = loaded from model)
+#
+# > use these to quantize the KV cache, uses less memory but impacts performance
+# > recommended to use q8_0. default is f16
+#
+# -ctk, --cache-type-k TYPE | KV cache data type for K
+# -ctv, --cache-type-v TYPE | KV cache data type for V
+#
+# > enable logging, usually unnecessary 
+# --verbose | enable verbose logging 
+
 ```
-## Global Level Settings
-
-- logging
-- health check
-
-## Model Settings
-
-...
-
-## Group Settings
-
-...
