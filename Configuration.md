@@ -2,8 +2,7 @@
 
 ```yaml
 # Seconds to wait for upstream to load and be ready to serve requests
-# minimum is 15 seconds
-# default is 120 seconds
+# the minimum is 15 seconds and the default is 120 seconds
 healthCheckTimeout: 500
 
 # Valid log levels: debug, info (default), warn, error
@@ -15,6 +14,8 @@ logLevel: info
 # default to http://localhost:${PORT}
 
 # override the default port (5800) for automatic port values
+# in this example, ${PORT} will start at 10001 and the next usage
+# of it will be 10002, 10003, etc. 
 startPort: 10001
 
 # macros create reusable snippets that can be used in 
@@ -24,7 +25,7 @@ macros:
     /path/to/llama-server/llama-server-ec9e0301
     --port ${PORT}
 
-# define valid model values and the upstream server start
+# `models` is the top level key for settings for every model
 models:
   "llama":
     # multiline for readability
@@ -33,12 +34,14 @@ models:
       ${latest-llama}
       --model path/to/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
 
-    # environment variables to pass to the command
+    # environment variables can be defined and are made a part of
+    # of the cmd's environment.
     env:
-      - "CUDA_VISIBLE_DEVICES=0"
+      - "CUDA_VISIBLE_DEVICES=0,1,2"
 
-    # where to reach the server started by cmd, make sure the ports match
-    # can be omitted if you use an automatic ${PORT} in cmd
+    # `proxy` defines a URL where to reach the server started by cmd. 
+    # it defaults to `http://localhost:${PORT}` so if you use ${PORT} in 
+    # `cmd` you can skip setting this manually. 
     proxy: http://127.0.0.1:8999
 
     # aliases names to use this model for
@@ -57,8 +60,9 @@ models:
     # default: 0 = never unload model
     ttl: 60
 
-    # `useModelName` overrides the model name in the request
-    # and sends a specific name to the upstream server
+    # `useModelName` overrides the model name sends a specific name to the 
+    # upstream server. Useful when the upstream server expects names in a 
+    # specific format.
     useModelName: "qwen:qwq"
 
   # unlisted models do not show up in /v1/models or /upstream lists
@@ -67,7 +71,8 @@ models:
     unlisted: true
     cmd: llama-server --port ${PORT} -m Llama-3.2-1B-Instruct-Q4_K_M.gguf -ngl 0
 
-  # Docker Support (v26.1.4+ required!)
+  # container run times like Docker and Podman can also be used with a 
+  # a combination of cmd and cmdStop. 
   "docker-llama":
     proxy: "http://127.0.0.1:${PORT}"
     cmd: |
@@ -85,9 +90,12 @@ models:
 # Groups provide advanced controls over model swapping behaviour. Using groups
 # some models can be kept loaded indefinitely, while others are swapped out.
 #
+# Using `groups` is optional. By default all models are placed into an internal `(default)` 
+# group that will only keep one model running at a time. 
+#
 # Tips:
 #
-#  - models must be defined above in the Models section
+#  - model ids must be defined in the Models section
 #  - a model can only be a member of one group
 #  - group behaviour is controlled via the `swap`, `exclusive` and `persistent` fields
 #  - see issue #109 for details
