@@ -1,9 +1,5 @@
-> [!NOTE]
-> Docs are a WIP. However, try copy/pasting the example below into
-> an LLM, it should be able to answer questions about it with the 
-> comments provided. 
+# Full Config Example
 
-# Full Example
 
 ```yaml
 # llama-swap YAML configuration example
