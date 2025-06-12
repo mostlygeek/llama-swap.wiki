@@ -1,5 +1,9 @@
 # Full Config Example
 
+> [!NOTE]
+> This configuration example is formatted for both LLMs and humans
+> to understand. Try copying / pasting it into your prompt and asking 
+> your LLM questions. 
 
 ```yaml
 # llama-swap YAML configuration example
