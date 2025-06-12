@@ -13,78 +13,100 @@
 # - Settings with a default value, or noted as optional can be omitted. 
 # - Settings that are marked required must be in your configuration file
 
-# Seconds to wait for upstream to load and be ready to serve requests
-# the minimum is 15 seconds and the default is 120 seconds
+# healthCheckTimeout: number of seconds to wait for a model to be ready to serve requests
+# - optional, default: 120
+# - minimum value is 15 seconds, anything less will be set to this value
 healthCheckTimeout: 500
 
-# Valid log levels: debug, info (default), warn, error
+# logLevel: sets the logging value
+# - optional, default: info
+# - Valid log levels: debug, info, warn, error
 logLevel: info
 
-# Automatic Port Values
-# use ${PORT} in model.cmd and model.proxy to use an automatic port number
-# when you use ${PORT} you can omit a custom model.proxy value, as it will
-# default to http://localhost:${PORT}
-
-# override the default port (5800) for automatic port values
-# in this example, ${PORT} will start at 10001 and the next usage
-# of it will be 10002, 10003, etc. 
+# startPort: sets the starting port number for the automatic ${PORT} macro.
+# - optional, default: 5800
+# - the ${PORT} macro can be used in model.cmd and model.proxy settings
+# - it is automatically incremented for every model that uses it
 startPort: 10001
 
-# macros create reusable snippets that can be used in 
-# model.cmd, model.cmdStop, model.proxy and model.checkEndpoint
-# macros are optional.
+# macros: sets a dictionary of string:string pairs 
+# - optional, default: empty dictionary
+# - these are reusable snippets 
+# - used in a model's cmd, cmdStop, proxy and checkEndpoint 
+# - useful for reducing common configuration settings
 macros: 
   "latest-llama": >
     /path/to/llama-server/llama-server-ec9e0301
     --port ${PORT}
 
-# `models` is required and defines all the settings for starting and 
-# stopping the server for a model.
+# models: a dictionary of model configurations 
+# - required
+# - each key is the model's ID, used in API requests
+# - model settings have default values that are used if they are not defined here
+# - below are examples of the various settings a model can have: 
+# - available model settings: env, cmd, cmdStop, proxy, aliases, checkEndpoint, ttl, unlisted
 models:
+  
   "llama":
-    # cmd is required.
+    # cmd: the command to run to start the inference server. 
+    # - required
+    # - it is just a string, similar to what you would run on the CLI
+    # - using `|` allows for comments in the command, these will be parsed out
+    # - macros can be used within cmd
     cmd: |
-      # from macros above
+      # ${latest-llama} is a macro that is defined above
       ${latest-llama}
       --model path/to/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf
 
-    # environment variables are optional. Any variables define are made a part of
-    # of the cmd's environment.
+    # env: define an array of environment variables to inject into cmd's environment
+    # - optional, default: empty array
+    # - each value is a single string
+    # - in the format: ENV_NAME=value
     env:
       - "CUDA_VISIBLE_DEVICES=0,1,2"
 
-    # `proxy` defines a URL where to reach the server started by cmd. 
-    # it defaults to `http://localhost:${PORT}` so if you use ${PORT} in 
-    # `cmd` you can skip setting this. 
+    # proxy: the URL where llama-swap routes API requests
+    # - optional, default: http://localhost:${PORT}
+    # - if you used ${PORT} in cmd this can be omitted 
+    # - if you use a custom port in cmd this *must* be set
     proxy: http://127.0.0.1:8999
 
-    # aliases names to use this model for
+    # aliases: alternative model names that this model configuration is used for
+    # - optional, default: empty array
+    # - aliases must be unique globally
+    # - useful for impersonating a specific model
     aliases:
       - "gpt-4o-mini"
       - "gpt-3.5-turbo"
 
-    # check this path for an HTTP 200 OK before serving requests
-    # default: /health to match llama.cpp
-    # use "none" to skip endpoint checking, but may cause HTTP errors
-    # until the model is ready
+    # checkEndpoint: URL path to check if the server is ready
+    # - optional, default: /health
+    # - use "none" to skip endpoint ready checking
+    # - endpoint is expected to return an HTTP 200 response
+    # - all requests wait until the endpoint is ready (or fails)
     checkEndpoint: /custom-endpoint
 
-    # automatically unload the model after this many seconds
-    # ttl values must be a value greater than 0
-    # default: 0 = never unload model
+    # ttl: automatically unload the model after this many seconds
+    # - optional, default: 0
+    # - ttl values must be a value greater than 0
+    # - a value of 0 disables automatic unloading of the model
     ttl: 60
 
-    # `useModelName` overrides the model name sends a specific name to the 
-    # upstream server. Useful when the upstream server expects names in a 
-    # specific format.
+    # useModelName: overrides the model name that is sent to upstream server
+    # - optional, default: ""
+    # - useful when the upstream server expects a specific model name or format
     useModelName: "qwen:qwq"
 
-  # unlisted models do not show up in /v1/models or /upstream lists
-  # but they can still be requested as normal
+  # Unlisted model example:
   "qwen-unlisted":
+    # unlisted: true or false
+    # - optional, default: false 
+    # - unlisted models do not show up in /v1/models or /upstream lists
+    # - can be requested as normal through all apis
     unlisted: true
     cmd: llama-server --port ${PORT} -m Llama-3.2-1B-Instruct-Q4_K_M.gguf -ngl 0
 
+  # Docker example: 
   # container run times like Docker and Podman can also be used with a 
   # a combination of cmd and cmdStop. 
   "docker-llama":
@@ -95,61 +117,68 @@ models:
       ghcr.io/ggml-org/llama.cpp:server
       --model '/models/Qwen2.5-Coder-0.5B-Instruct-Q4_K_M.gguf'
 
-    # use a custom command to stop the model when swapping. By default
-    # this is SIGTERM on POSIX systems, and taskkill on Windows systems
-    # the ${PID} variable can be used in cmdStop, it will be automatically replaced
-    # with the PID of the running model
+    # cmdStop: command to run to stop the model gracefully
+    # - optional, default: ""
+    # - useful for stopping commands managed by another system
+    # - on POSIX systems: a SIGTERM is sent for graceful shutdown
+    # - on Windows, taskkill is used 
+    # - processes are given 5 seconds to shutdown until they are forcefully killed
+    # - the upstream's process id is available in the ${PID} macro
     cmdStop: docker stop dockertest
 
-# Groups provide advanced controls over model swapping behaviour. Using groups
-# some models can be kept loaded indefinitely, while others are swapped out.
-#
-# Using `groups` is optional. By default all models are placed into an internal `(default)` 
-# group that will only keep one model running at a time. 
-#
-# Tips:
-#
-#  - model ids must be defined in the Models section
-#  - a model can only be a member of one group
-#  - group behaviour is controlled via the `swap`, `exclusive` and `persistent` fields
-#  - see issue #109 for details
+# groups: a dictionary of group settings
+# - optional, default: empty dictionary
+# - provide advanced controls over model swapping behaviour.
+# - Using groups some models can be kept loaded indefinitely, while others are swapped out.
+# - model ids must be defined in the Models section
+# - a model can only be a member of one group
+# - group behaviour is controlled via the `swap`, `exclusive` and `persistent` fields
+# - see issue #109 for details
 #
 # NOTE: the example below uses model names that are not defined above for demonstration purposes
 groups:
-  # group1 is the default behaviour of llama-swap where only one model is allowed
+  # group1 is same as the default behaviour of llama-swap where only one model is allowed
   # to run a time across the whole llama-swap instance
   "group1":
-    # swap controls the model swapping behaviour in within the group
+    # swap: controls the model swapping behaviour in within the group
+    # - optional, default: true
     # - true : only one model is allowed to run at a time
     # - false: all models can run together, no swapping
     swap: true
 
-    # exclusive controls how the group affects other groups
-    # - true: causes all other groups to unload their models when this group runs a model
+    # exclusive: controls how the group affects other groups
+    # - optional, default: true
+    # - true: causes all other groups to unload when this group runs a model
     # - false: does not affect other groups
     exclusive: true
 
     # members references the models defined above
+    # required
     members:
       - "llama"
       - "qwen-unlisted"
 
-  # models in this group are never unloaded
+  # Example:
+  # - in this group all the models can run at the same time
+  # - when a different group loads all running models in this group are unloaded
   "group2":
     swap: false
     exclusive: false
     members:
       - "docker-llama"
-      # (not defined above, here for example)
       - "modelA"
       - "modelB"
 
+  # Example: 
+  # - a persistent group, prevents other groups from unloading it 
   "forever":
-    # setting persistent to true causes the group to never be affected by the swapping behaviour of
-    # other groups. It is a shortcut to keeping some models always loaded.
+    # persistent: prevents over groups from unloading the models in this group
+    # - optional, default: false
+    # - does not affect individual model behaviour
     persistent: true
 
-    # set swap/exclusive to false to prevent swapping inside the group and effect on other groups
+    # set swap/exclusive to false to prevent swapping inside the group 
+    # and the unloading of other groups
     swap: false
     exclusive: false
     members:
@@ -185,5 +214,4 @@ groups:
 #
 # > enable logging, usually unnecessary 
 # --verbose | enable verbose logging 
-
 ```
