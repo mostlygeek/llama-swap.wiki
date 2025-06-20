@@ -247,22 +247,84 @@ volumes:
 
 ### Launching
 
-Launch a terminal from the llamaswap folder and execute `docker compose up -d` once the docker-compose.yml file is ready.
+Launch a terminal from the llamaswap folder and execute the following once the docker-compose.yml file is ready.
 
-This will launch the "watch-config" container and "llamaswap" container.
+```bash
+docker compose up -d
+```
 
-When the llamaswap container is launched it creates an endpoint at http://{server}:65000 where {server} is the docker server's IP or hostname.
+This will launch the `watch-config` container and `llamaswap` container.
+
+When the `llamaswap` container is launched it creates an endpoint at `http://{server}:65000` where `{server}` is the docker server's IP or hostname.
 
 The configured models would list the two Qwen models and the nomic embed model. 
 
-If you were to click on "qwen-coder-32b-v2.5", llama-swap will start the process of executing the docker command associated with that model.
+When you click on `qwen-coder-32b-v2.5`, the llama-swap service will executing the docker command associated with that model.
 
 The following will happen during the setup of the docker process.
-1. Docker will download the ghcr.io/ggerganov/llama.cpp:server-cuda image
-2. Docker will launch the container on some port >65000
-    - The created llamacpp server container is created on the host and not within the llamaswap container
-    - The container is created on the host by making use of the docker socket
-3. The model will be read from the /models path which is pointing to a network share
-4. Once healthy, llama-swap will route traffic from 65000 to the container's port on the host machine
+1. Docker will download the `ghcr.io/ggerganov/llama.cpp:server-cuda` image
+2. Docker will launch the container on a port greater than 65000
+    - The created llamacpp server container is created on the host and not within the `llamaswap` container
+    - The llamacpp container is created on the host by making use of the docker socket
+3. The model will be read from the `/models` path which is pointing to a network share
+4. Once healthy, the llama-swap service will route traffic from 65000 to the container's port on the host machine
 
-If the llamaswap container is restarted due to a config change, or by simply restarting the container, then all containers launched by the llamaswap container are cleaned up.
+If the `llamaswap` container is restarted due to a config change, or by simply restarting the container, then all containers launched by the `llamaswap` container are cleaned up.
+
+## Additional Uses for this Configuration
+
+### Comparing LLM servers
+I've since started incorporating additional LLM servers into my config other than llamacpp. This turned out to be a great use case for llama-swap with Docker in Docker.
+
+This configuration example is intended to be used in the type of environment configured above.
+
+The `Qwen2.5-Coder-32B-Instruct-AWQ` folder was created by using `git clone https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct-AWQ` with GIT LFS.
+
+The folder structure for the models directory for this config file is the following.
+
+```bash
+models/
+├── unsloth_Qwen2.5-Coder-32B-Instruct-Q4_K_M_20250517.gguf
+└── Qwen2.5-Coder-32B-Instruct-AWQ  #(GIT FOLDER)
+```
+
+_config.yaml example_
+```yaml
+healthCheckTimeout: 1500 # wait 25 minutes before unhealthy
+startPort: 65001 # Ports for containers start at 65001
+
+models:
+  "qwen-coder-32b-v2.5-llamacpp":
+    cmd: |
+      docker run --gpus=all --pull always --name qwencoder-32bv25
+      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggerganov/llama.cpp:server-cuda
+      --model /models/unsloth_Qwen2.5-Coder-32B-Instruct-Q4_K_M_20250517.gguf
+      --ctx-size 32768 
+      --gpu-layers 999
+      --no-context-shift
+      --jinja 
+      --parallel 1
+      --flash-attn
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+    cmdStop: docker stop qwencoder-32bv25
+
+  "qwen-coder-32b-v2.5-aphrodite":
+    cmd: |
+      docker run --runtime nvidia --gpus=all --pull always --name qwencoder-32bv25-aphrodite
+      --init --rm -p ${PORT}:2242 --ipc=host -v llamaswap_models:/models alpindale/aphrodite-openai:latest
+      --model /models/Qwen2.5-Coder-32B-Instruct-AWQ
+      --tensor-parallel-size 8
+    cmdStop: docker stop qwencoder-32bv25-aphrodite
+
+  "qwen-coder-32b-v2.5-vllm":
+    cmd: |
+      docker run --runtime nvidia --gpus=all --pull always --name qwencoder-32bv25-vllm
+      --init --rm -p ${PORT}:8000 --ipc=host -v llamaswap_models:/models -e VLLM_USE_FLASHINFER_SAMPLER=0 vllm/vllm-openai:latest
+      --model /models/Qwen2.5-Coder-32B-Instruct-AWQ
+      --tensor-parallel-size 8 --max-model-len 32768 --quantization awq_marlin --gpu-memory-utilization .75
+    cmdStop: docker stop qwencoder-32bv25-vllm
+```
+
+I can then run experiments with the three different LLM servers to see which one I prefer by using the points exposed on the server's 65000 port.
+
