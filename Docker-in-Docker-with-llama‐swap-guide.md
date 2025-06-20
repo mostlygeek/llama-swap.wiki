@@ -326,5 +326,5 @@ models:
     cmdStop: docker stop qwencoder-32bv25-vllm
 ```
 
-I can then run experiments with the three different LLM servers to see which one I prefer by using the points exposed on the server's 65000 port.
+I can then run experiments with the three different LLM servers to see which one I prefer by using the server's 65000 endpoint.
 
