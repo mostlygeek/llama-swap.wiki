@@ -9,8 +9,8 @@
 # llama-swap YAML configuration example
 # -------------------------------------
 #
-# - Below are all the available configuration options for llama-swap. 
-# - Settings with a default value, or noted as optional can be omitted. 
+# - Below are all the available configuration options for llama-swap.
+# - Settings with a default value, or noted as optional can be omitted.
 # - Settings that are marked required must be in your configuration file
 
 # healthCheckTimeout: number of seconds to wait for a model to be ready to serve requests
@@ -29,26 +29,27 @@ logLevel: info
 # - it is automatically incremented for every model that uses it
 startPort: 10001
 
-# macros: sets a dictionary of string:string pairs 
+# macros: sets a dictionary of string:string pairs
 # - optional, default: empty dictionary
-# - these are reusable snippets 
-# - used in a model's cmd, cmdStop, proxy and checkEndpoint 
+# - these are reusable snippets
+# - used in a model's cmd, cmdStop, proxy and checkEndpoint
 # - useful for reducing common configuration settings
-macros: 
+macros:
   "latest-llama": >
     /path/to/llama-server/llama-server-ec9e0301
     --port ${PORT}
 
-# models: a dictionary of model configurations 
+# models: a dictionary of model configurations
 # - required
 # - each key is the model's ID, used in API requests
 # - model settings have default values that are used if they are not defined here
-# - below are examples of the various settings a model can have: 
+# - below are examples of the various settings a model can have:
 # - available model settings: env, cmd, cmdStop, proxy, aliases, checkEndpoint, ttl, unlisted
 models:
-  
+
+  # keys are the model names used in API requests
   "llama":
-    # cmd: the command to run to start the inference server. 
+    # cmd: the command to run to start the inference server.
     # - required
     # - it is just a string, similar to what you would run on the CLI
     # - using `|` allows for comments in the command, these will be parsed out
@@ -67,7 +68,7 @@ models:
 
     # proxy: the URL where llama-swap routes API requests
     # - optional, default: http://localhost:${PORT}
-    # - if you used ${PORT} in cmd this can be omitted 
+    # - if you used ${PORT} in cmd this can be omitted
     # - if you use a custom port in cmd this *must* be set
     proxy: http://127.0.0.1:8999
 
@@ -97,18 +98,29 @@ models:
     # - useful when the upstream server expects a specific model name or format
     useModelName: "qwen:qwq"
 
+    # filters: a dictionary of filter settings
+    # - optional, default: empty dictionary
+    filters:
+      # strip_params: a comma separated list of parameters to remove from the request
+      # - optional, default: ""
+      # - useful for preventing overriding of default server params by requests
+      # - `model` parameter is never removed
+      # - can be any JSON key in the request body
+      # - recommended to stick to sampling parameters
+      strip_params: "temperature, top_p, top_k"
+
   # Unlisted model example:
   "qwen-unlisted":
     # unlisted: true or false
-    # - optional, default: false 
+    # - optional, default: false
     # - unlisted models do not show up in /v1/models or /upstream lists
     # - can be requested as normal through all apis
     unlisted: true
     cmd: llama-server --port ${PORT} -m Llama-3.2-1B-Instruct-Q4_K_M.gguf -ngl 0
 
-  # Docker example: 
-  # container run times like Docker and Podman can also be used with a 
-  # a combination of cmd and cmdStop. 
+  # Docker example:
+  # container run times like Docker and Podman can also be used with a
+  # a combination of cmd and cmdStop.
   "docker-llama":
     proxy: "http://127.0.0.1:${PORT}"
     cmd: |
@@ -121,7 +133,7 @@ models:
     # - optional, default: ""
     # - useful for stopping commands managed by another system
     # - on POSIX systems: a SIGTERM is sent for graceful shutdown
-    # - on Windows, taskkill is used 
+    # - on Windows, taskkill is used
     # - processes are given 5 seconds to shutdown until they are forcefully killed
     # - the upstream's process id is available in the ${PID} macro
     cmdStop: docker stop dockertest
@@ -169,15 +181,15 @@ groups:
       - "modelA"
       - "modelB"
 
-  # Example: 
-  # - a persistent group, prevents other groups from unloading it 
+  # Example:
+  # - a persistent group, prevents other groups from unloading it
   "forever":
     # persistent: prevents over groups from unloading the models in this group
     # - optional, default: false
     # - does not affect individual model behaviour
     persistent: true
 
-    # set swap/exclusive to false to prevent swapping inside the group 
+    # set swap/exclusive to false to prevent swapping inside the group
     # and the unloading of other groups
     swap: false
     exclusive: false
