@@ -81,7 +81,7 @@ models:
   "nomic-embed-text-v1.5":
     cmd: |
       docker run --pull always --name nomicembed
-      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggerganov/llama.cpp:server-cuda
+      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggml-org/llama.cpp:server-cuda
       --model /models/nomicai_nomic-embed-text-v1.5.Q8_0.gguf
       --ctx-size 8192 
       --gpu-layers 999
@@ -97,7 +97,7 @@ models:
   "qwen-coder-32b-v2.5":
     cmd: |
       docker run --gpus=all --pull always --name qwencoder-32bv25
-      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggerganov/llama.cpp:server-cuda
+      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggml-org/llama.cpp:server-cuda
       --model /models/unsloth_Qwen2.5-Coder-32B-Instruct-Q4_K_M_20250517.gguf
       --ctx-size 32768 
       --gpu-layers 999
@@ -112,7 +112,7 @@ models:
   "qwen-coder-7b-v2.5": 
     cmd: |
       docker run --gpus=all --pull always --name qwencoder-7bv25
-      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggerganov/llama.cpp:server-cuda
+      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggml-org/llama.cpp:server-cuda
       --model /models/unsloth_Qwen2.5-Coder-7B-Instruct-Q4_K_M_20250517.gguf
       --ctx-size 32768 
       --gpu-layers 999
@@ -262,7 +262,7 @@ The configured models would list the two Qwen models and the nomic embed model.
 When you click on `qwen-coder-32b-v2.5`, the llama-swap service will executing the docker command associated with that model.
 
 The following will happen during the setup of the docker process.
-1. Docker will download the `ghcr.io/ggerganov/llama.cpp:server-cuda` image
+1. Docker will download the `ghcr.io/ggml-org/llama.cpp:server-cuda` image
 2. Docker will launch the container on a port greater than 65000
     - The created llamacpp server container is created on the host and not within the `llamaswap` container
     - The llamacpp container is created on the host by making use of the docker socket
@@ -297,7 +297,7 @@ models:
   "qwen-coder-32b-v2.5-llamacpp":
     cmd: |
       docker run --gpus=all --pull always --name qwencoder-32bv25
-      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggerganov/llama.cpp:server-cuda
+      --init --rm -p ${PORT}:8080 -v llamaswap_models:/models ghcr.io/ggml-org/llama.cpp:server-cuda
       --model /models/unsloth_Qwen2.5-Coder-32B-Instruct-Q4_K_M_20250517.gguf
       --ctx-size 32768 
       --gpu-layers 999
