@@ -25,3 +25,4 @@ These model guides are intended to help you get started quickly with llama-swap 
 * [Docker in docker setup with llama-swap](Docker-in-Docker-with-llama‐swap-guide) - contributed by [@ramblingcoder](https://github.com/ramblingcoder)
 * [Testing llama-server speculative decoding](llama-server-spec-decoding-script)
 * [Golang script to test large context](golang-test-large-context)
+* [curl scripts to test llama-swap endpoints](curl-scripts-llama-swap)
