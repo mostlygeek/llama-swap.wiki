@@ -27,7 +27,7 @@ curl -sn http://10.0.1.50:8080/v1/chat/completions \
         }' 
 ```
 
-### streaming with `jq` filtering 
+### streaming with `jq` filtering of token stream
 
 ```sh
 curl -sn http://10.0.1.50:8080/v1/chat/completions \
