@@ -19,10 +19,17 @@ These model guides are intended to help you get started quickly with llama-swap 
 | Qwen | qwen3-30b-a3b | 24 GB | llama.cpp | 113tok/s on a 3090 | [link](qwen3-30B-24GB-VRAM) |
 | Qwen | QwQ, Coder 32B | 24 GB to 48GB | llama.cpp | Local copilot with Aider, QwQ and Qwen2.5 Coder 32B | [link](aider,-QwQ,-Qwen‐Coder-2.5) |
 
+## Community Contributed Guides 
+
+| Contributor | Guide |
+| --- | --- |
+| [@WesleyFister](https://github.com/WesleyFister) | [docker-compose example with built in config.yaml](Docker-Compose-Example) |
+| [@ramblingcoder](https://github.com/ramblingcoder) | [Docker in docker setup with llama-swap](Docker-in-Docker-with-llama‐swap-guide) |
+
+
 ## Use Case Guides
 
 * [Local Coding Co-pilot with Aider, QwQ and Qwen-Coder 32B](aider,-QwQ,-Qwen‐Coder-2.5)
-* [Docker in docker setup with llama-swap](Docker-in-Docker-with-llama‐swap-guide) - contributed by [@ramblingcoder](https://github.com/ramblingcoder)
 * [Testing llama-server speculative decoding](llama-server-spec-decoding-script)
 * [Golang script to test large context](golang-test-large-context)
 * [curl scripts to test llama-swap endpoints](curl-scripts-llama-swap)
