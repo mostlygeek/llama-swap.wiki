@@ -2,6 +2,10 @@
 
 These guides are intended to help you get started quickly with llama-swap configuration snippets. 
 
+> [!TIP]  
+> Looking for help with the [Configuration](https://github.com/mostlygeek/llama-swap/wiki/Configuration)? 
+> It was written to be LLM friendly. Try copy/pasting the example config into an LLM first to see if it can answer your question. 
+
 ## Model Guides
 
 | Company | Model | VRAM Requirement | Server | Notes | Link | 
