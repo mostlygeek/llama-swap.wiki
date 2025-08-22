@@ -5,6 +5,9 @@
 > to understand. Try copying / pasting it into your prompt and asking 
 > your LLM questions. 
 
+> [!IMPORTANT]
+> The most up to date configuration will always be [config.example.yaml](https://github.com/mostlygeek/llama-swap/blob/main/config.example.yaml).
+
 ```yaml
 # llama-swap YAML configuration example
 # -------------------------------------
@@ -136,6 +139,15 @@ models:
       # - can be any JSON key in the request body
       # - recommended to stick to sampling parameters
       strip_params: "temperature, top_p, top_k"
+
+    # concurrencyLimit: overrides the allowed number of active parallel requests to a model
+    # - optional, default: 0
+    # - useful for limiting the number of active parallel requests a model can process
+    # - must be set per model
+    # - any number greater than 0 will override the internal default value of 10
+    # - any requests that exceeds the limit will receive an HTTP 429 Too Many Requests response
+    # - recommended to be omitted and the default used
+    concurrencyLimit: 0
 
   # Unlisted model example:
   "qwen-unlisted":
