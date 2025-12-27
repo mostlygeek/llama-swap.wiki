@@ -1,4 +1,5 @@
 https://github.com/leejet/stable-diffusion.cpp
+https://github.com/leejet/stable-diffusion.cpp/tree/master/examples/server
 
 the only workaround required is for health check endpoint since it doesn't expose a `/health`
 
