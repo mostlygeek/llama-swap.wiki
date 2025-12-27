@@ -1,5 +1,8 @@
-https://github.com/leejet/stable-diffusion.cpp
-https://github.com/leejet/stable-diffusion.cpp/tree/master/examples/server
+## Sources
+
+- https://github.com/leejet/stable-diffusion.cpp
+- https://github.com/leejet/stable-diffusion.cpp/tree/master/examples/server
+- https://github.com/leejet/stable-diffusion.cpp/pull/1037 (PR for sd-server w/ examples)
 
 the only workaround required is for health check endpoint since it doesn't expose a `/health`
 
