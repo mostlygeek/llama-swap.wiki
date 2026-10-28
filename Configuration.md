@@ -6,7 +6,7 @@
 > your LLM questions. 
 
 > [!IMPORTANT]
-> The most up to date configuration will always be [config.example.yaml](https://github.com/mostlygeek/llama-swap/blob/main/config.example.yaml).
+> The most up to date configuration will always be [config.example.yaml](https://github.com/mostlygeek/llama-swap/blob/main/docs/config.example.yaml).
 
 ```yaml
 # llama-swap YAML configuration example
